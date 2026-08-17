@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>YatraQ - Smart Tourism</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f7fb;
+    color:#172033;
+}
+
+/* NAVBAR */
+
+.navbar{
+    height:70px;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 6%;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 15px rgba(0,0,0,.08);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+    color:#173b75;
+}
+
+.logo span{
+    color:#ff6b35;
+}
+
+.navlinks{
+    display:flex;
+    gap:30px;
+}
+
+.navlinks a{
+    text-decoration:none;
+    color:#444;
+    font-size:14px;
+    font-weight:600;
+}
+
+.navlinks a:hover{
+    color:#ff6b35;
+}
+
+.login{
+    background:#ff6b35;
+    border:none;
+    color:white;
+    padding:11px 22px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+    min-height:560px;
+    background:
+    linear-gradient(90deg,rgba(5,24,55,.92),rgba(5,24,55,.55)),
+    url("https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1800&q=80");
+    background-size:cover;
+    background-position:center;
+    padding:90px 6%;
+    color:white;
+}
+
+.hero-content{
+    max-width:650px;
+}
+
+.badge{
+    display:inline-block;
+    background:rgba(255,255,255,.15);
+    padding:10px 16px;
+    border-radius:30px;
+    font-size:13px;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:55px;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#ff8758;
+}
+
+.hero p{
+    font-size:18px;
+    line-height:1.7;
+    color:#e8edf5;
+}
+
+/* SEARCH PANEL */
+
+.search-panel{
+    background:white;
+    color:#172033;
+    margin-top:55px;
+    border-radius:15px;
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr) 1.3fr;
+    gap:10px;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.search-item{
+    padding:8px 14px;
+    border-right:1px solid #eee;
+}
+
+.search-item label{
+    display:block;
+    font-size:12px;
+    color:#777;
+    margin-bottom:7px;
+}
+
+.search-item select{
+    width:100%;
+    border:none;
+    outline:none;
+    font-weight:bold;
+    font-size:14px;
+    background:white;
+}
+
+.generate{
+    border:none;
+    background:#ff6b35;
+    color:white;
+    border-radius:9px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.generate:hover{
+    background:#e95525;
+}
+
+/* FEATURES */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    padding:70px 6% 30px;
+}
+
+.feature{
+    background:white;
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 3px 15px rgba(0,0,0,.05);
+}
+
+.feature-icon{
+    font-size:32px;
+    margin-bottom:12px;
+}
+
+.feature h3{
+    margin-bottom:8px;
+}
+
+.feature p{
+    color:#777;
+    font-size:13px;
+    line-height:1.5;
+}
+
+/* SECTIONS */
+
+.section{
+    padding:70px 6%;
+}
+
+.heading{
+    margin-bottom:30px;
+}
+
+.heading small{
+    color:#ff6b35;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.heading h2{
+    font-size:32px;
+    margin-top:6px;
+}
+
+/* DESTINATIONS */
+
+.destinations{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.destination{
+    height:300px;
+    border-radius:15px;
+    overflow:hidden;
+    position:relative;
+    cursor:pointer;
+    background:#ddd;
+}
+
+.destination img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.destination:hover img{
+    transform:scale(1.08);
+}
+
+.destination-info{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    padding:25px;
+    color:white;
+    background:linear-gradient(transparent,rgba(0,0,0,.85));
+}
+
+.destination-info h3{
+    font-size:26px;
+}
+
+/* RECOMMENDATIONS */
+
+.recommend-section{
+    background:white;
+}
+
+.recommendations{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.card{
+    background:white;
+    border:1px solid #e4e7ed;
+    border-radius:14px;
+    overflow:hidden;
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.card-image{
+    height:190px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:70px;
+    background:linear-gradient(135deg,#dbeafe,#fef3c7);
+}
+
+.card-body{
+    padding:20px;
+}
+
+.tag{
+    display:inline-block;
+    background:#edf3ff;
+    color:#315ca8;
+    padding:6px 10px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.card-body h3{
+    margin-bottom:8px;
+}
+
+.card-body p{
+    color:#777;
+    font-size:13px;
+    line-height:1.5;
+}
+
+.card-details{
+    display:flex;
+    justify-content:space-between;
+    margin:15px 0;
+    font-size:13px;
+    color:#555;
+}
+
+.card-button{
+    width:100%;
+    border:none;
+    padding:12px;
+    background:#173b75;
+    color:white;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.card-button:hover{
+    background:#ff6b35;
+}
+
+/* MATCH */
+
+.match-box{
+    background:#eaf8ef;
+    padding:18px;
+    border-radius:12px;
+    margin-bottom:25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.match-score{
+    color:#16803c;
+    font-size:25px;
+    font-weight:bold;
+}
+
+/* ARTISANS */
+
+.artisan-section{
+    background:#eef3f8;
+}
+
+.artisans{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.artisan{
+    background:white;
+    border-radius:14px;
+    padding:20px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.artisan-icon{
+    min-width:60px;
+    height:60px;
+    border-radius:12px;
+    background:#fff1e8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+}
+
+.artisan-info{
+    flex:1;
+}
+
+.artisan-info h3{
+    font-size:15px;
+    margin-bottom:5px;
+}
+
+.artisan-info p{
+    color:#777;
+    font-size:12px;
+    margin-bottom:5px;
+}
+
+.book{
+    border:none;
+    background:#173b75;
+    color:white;
+    padding:8px 12px;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+/* ITINERARY */
+
+.itinerary-container{
+    display:grid;
+    grid-template-columns:1.6fr .8fr;
+    gap:25px;
+}
+
+.timeline{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+}
+
+.timeline-item{
+    display:grid;
+    grid-template-columns:80px 45px 1fr;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.timeline-time{
+    font-size:12px;
+    font-weight:bold;
+    padding-top:10px;
+}
+
+.timeline-icon{
+    width:40px;
+    height:40px;
+    background:#fff0e9;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.timeline-content{
+    background:#f7f9fc;
+    padding:15px;
+    border-radius:10px;
+}
+
+.timeline-content h3{
+    margin-bottom:6px;
+}
+
+.timeline-content p{
+    color:#777;
+    font-size:13px;
+    line-height:1.5;
+}
+
+.timeline-content span{
+    display:block;
+    color:#ff6b35;
+    font-size:12px;
+    font-weight:bold;
+    margin-top:8px;
+}
+
+/* SUMMARY */
+
+.summary{
+    background:#173b75;
+    color:white;
+    padding:25px;
+    border-radius:15px;
+    height:max-content;
+}
+
+.summary h3{
+    font-size:21px;
+    margin-bottom:20px;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    padding:13px 0;
+    border-bottom:1px solid rgba(255,255,255,.15);
+    font-size:13px;
+}
+
+.summary-row span{
+    color:#cbd5e1;
+}
+
+.total{
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+    font-size:18px;
+}
+
+.save{
+    width:100%;
+    margin-top:20px;
+    padding:13px;
+    border:none;
+    border-radius:8px;
+    background:#ff6b35;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* MAP */
+
+.map-section{
+    background:white;
+}
+
+.map-container{
+    display:grid;
+    grid-template-columns:.8fr 1.2fr;
+    gap:40px;
+    align-items:center;
+}
+
+.map-text p{
+    color:#777;
+    line-height:1.7;
+    margin:15px 0;
+}
+
+.map{
+    height:350px;
+    border-radius:15px;
+    background:#dfeedd;
+    position:relative;
+    overflow:hidden;
+    border:5px solid white;
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+.road{
+    position:absolute;
+    height:7px;
+    background:#fff;
+    transform:rotate(25deg);
+    width:700px;
+}
+
+.road1{
+    top:80px;
+    left:-100px;
+}
+
+.road2{
+    top:220px;
+    left:-100px;
+    transform:rotate(-20deg);
+}
+
+.pin{
+    position:absolute;
+    background:white;
+    padding:8px;
+    border-radius:50%;
+    box-shadow:0 4px 10px rgba(0,0,0,.2);
+    font-size:20px;
+}
+
+.pin1{
+    top:80px;
+    left:25%;
+}
+
+.pin2{
+    top:180px;
+    left:55%;
+}
+
+.pin3{
+    top:110px;
+    left:72%;
+}
+
+.pin4{
+    top:250px;
+    left:35%;
+}
+
+.map-title{
+    position:absolute;
+    bottom:15px;
+    left:15px;
+    background:white;
+    padding:10px 15px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+/* SAFETY */
+
+.safety{
+    padding:30px 6%;
+}
+
+.safety-box{
+    background:#fff0f0;
+    border:1px solid #ffcaca;
+    padding:25px;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.sos-icon{
+    font-size:40px;
+}
+
+.safety-box p{
+    color:#777;
+    margin-top:5px;
+}
+
+.sos{
+    margin-left:auto;
+    background:#dc2626;
+    color:white;
+    border:none;
+    padding:14px 25px;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+    background:#101b30;
+    color:white;
+    text-align:center;
+    padding:45px 6%;
+}
+
+.footer-logo{
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+footer p{
+    color:#9ca8ba;
+    font-size:13px;
+    margin:8px;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    z-index:2000;
+    align-items:center;
+    justify-content:center;
+}
+
+.modal-box{
+    width:390px;
+    background:white;
+    border-radius:15px;
+    padding:30px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:15px;
+    top:10px;
+    border:none;
+    background:none;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.modal-box h2{
+    margin-bottom:8px;
+}
+
+.modal-box p{
+    color:#777;
+    font-size:13px;
+    margin-bottom:20px;
+}
+
+.modal-box input{
+    width:100%;
+    padding:13px;
+    margin-bottom:12px;
+    border:1px solid #ddd;
+    border-radius:7px;
+    outline:none;
+}
+
+.continue{
+    width:100%;
+    background:#ff6b35;
+    color:white;
+    border:none;
+    padding:13px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#172033;
+    color:white;
+    padding:15px 20px;
+    border-radius:8px;
+    display:none;
+    z-index:3000;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .navlinks{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .search-panel{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .features,
+    .destinations,
+    .recommendations,
+    .artisans{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .itinerary-container,
+    .map-container{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    .search-panel{
+        grid-template-columns:1fr;
+    }
+
+    .features,
+    .destinations,
+    .recommendations,
+    .artisans{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        padding:70px 5%;
+    }
+
+    .safety-box{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .sos{
+        margin-left:0;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Yatra<span>Q</span>
+    </div>
+
+    <div class="navlinks">
+
+        <a href="#home">Home</a>
+
+        <a href="#explore">Explore</a>
+
+        <a href="#experiences">Experiences</a>
+
+        <a href="#myyatra">My Yatra</a>
+
+    </div>
+
+    <button class="login" onclick="openLogin()">
+        Login
+    </button>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            ✨ AI-Powered Personalized Tourism
+        </div>
+
+        <h1>
+            Travel <span>Your Way.</span><br>
+            Discover <span>Your Story.</span>
+        </h1>
+
+        <p>
+            YatraQ creates personalized travel experiences
+            based on your budget, interests, location and
+            available time.
+        </p>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-panel">
+
+            <div class="search-item">
+
+                <label>📍 DESTINATION</label>
+
+                <select id="destination">
+
+                    <option>Delhi</option>
+                    <option>Agra</option>
+                    <option>Jaipur</option>
+                    <option>Varanasi</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="search-item">
+
+                <label>💰 BUDGET</label>
+
+                <select id="budget">
+
+                    <option value="1000">₹1,000</option>
+
+                    <option value="2000" selected>
+                        ₹2,000
+                    </option>
+
+                    <option value="3000">
+                        ₹3,000
+                    </option>
+
+                    <option value="5000">
+                        ₹5,000+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="search-item">
+
+                <label>⏱ TIME</label>
+
+                <select id="hours">
+
+                    <option value="3">3 Hours</option>
+
+                    <option value="6" selected>
+                        6 Hours
+                    </option>
+
+                    <option value="12">
+                        12 Hours
+                    </option>
+
+                    <option value="24">
+                        1 Day
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="search-item">
+
+                <label>❤️ INTEREST</label>
+
+                <select id="interest">
+
+                    <option value="heritage">
+                        Heritage
+                    </option>
+
+                    <option value="food">
+                        Local Food
+                    </option>
+
+                    <option value="culture">
+                        Culture
+                    </option>
+
+                    <option value="shopping">
+                        Shopping
+                    </option>
+
+                    <option value="adventure">
+                        Adventure
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button class="generate"
+                    onclick="generateYatra()">
+
+                Generate My Yatra →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+    <div class="feature">
+
+        <div class="feature-icon">🤖</div>
+
+        <h3>AI Personalization</h3>
+
+        <p>
+            Get recommendations based on your
+            interests and preferences.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">💰</div>
+
+        <h3>Budget Smart</h3>
+
+        <p>
+            Discover experiences that fit
+            your available budget.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">🎨</div>
+
+        <h3>Local Connect</h3>
+
+        <p>
+            Connect tourists with local
+            artisans and communities.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-icon">🛡️</div>
+
+        <h3>Travel Safety</h3>
+
+        <p>
+            Emergency assistance available
+            through one-tap SOS.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DESTINATIONS ================= -->
+
+<section class="section" id="explore">
+
+    <div class="heading">
+
+        <small>EXPLORE INDIA</small>
+
+        <h2>Popular Destinations</h2>
+
+    </div>
+
+
+    <div class="destinations">
+
+
+        <div class="destination"
+             onclick="chooseCity('Delhi')">
+
+            <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=80">
+
+            <div class="destination-info">
+
+                <h3>Delhi</h3>
+
+                <p>
+                    Heritage • Food • Culture
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="destination"
+             onclick="chooseCity('Agra')">
+
+            <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=80">
+
+            <div class="destination-info">
+
+                <h3>Agra</h3>
+
+                <p>
+                    History • Monuments • Crafts
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="destination"
+             onclick="chooseCity('Jaipur')">
+
+            <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=900&q=80">
+
+            <div class="destination-info">
+
+                <h3>Jaipur</h3>
+
+                <p>
+                    Culture • Shopping • Food
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= RECOMMENDATIONS ================= -->
+
+<section class="section recommend-section">
+
+    <div class="heading">
+
+        <small>SMART MATCHING</small>
+
+        <h2>Recommended Experiences</h2>
+
+    </div>
+
+
+    <div class="match-box">
+
+        <div>
+
+            <strong>
+                Your personalized match
+            </strong>
+
+            <p>
+                Based on your budget, time and interests
+            </p>
+
+        </div>
+
+        <div class="match-score" id="match">
+            98%
+        </div>
+
+    </div>
+
+
+    <div class="recommendations">
+
+
+        <div class="card">
+
+            <div class="card-image">
+                🏛️
+            </div>
+
+            <div class="card-body">
+
+                <span class="tag">
+                    HERITAGE
+                </span>
+
+                <h3>
+                    Old Delhi Heritage Walk
+                </h3>
+
+                <p>
+                    Discover historic streets,
+                    monuments and hidden cultural gems.
+                </p>
+
+                <div class="card-details">
+
+                    <span>⏱ 2 Hours</span>
+
+                    <span>₹350</span>
+
+                    <span>⭐ 4.8</span>
+
+                </div>
+
+                <button class="card-button"
+                        onclick="addExperience('Old Delhi Heritage Walk')">
+
+                    Add to My Yatra +
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-image">
+                🏺
+            </div>
+
+            <div class="card-body">
+
+                <span class="tag">
+                    LOCAL EXPERIENCE
+                </span>
+
+                <h3>
+                    Traditional Pottery Workshop
+                </h3>
+
+                <p>
+                    Meet local artisans and experience
+                    traditional pottery making.
+                </p>
+
+                <div class="card-details">
+
+                    <span>⏱ 1.5 Hours</span>
+
+                    <span>₹500</span>
+
+                    <span>⭐ 4.9</span>
+
+                </div>
+
+                <button class="card-button"
+                        onclick="addExperience('Pottery Workshop')">
+
+                    Add to My Yatra +
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-image">
+                🍛
+            </div>
+
+            <div class="card-body">
+
+                <span class="tag">
+                    LOCAL FOOD
+                </span>
+
+                <h3>
+                    Authentic Delhi Food Trail
+                </h3>
+
+                <p>
+                    Taste famous local dishes and
+                    discover hidden food spots.
+                </p>
+
+                <div class="card-details">
+
+                    <span>⏱ 1 Hour</span>
+
+                    <span>₹400</span>
+
+                    <span>⭐ 4.7</span>
+
+                </div>
+
+                <button class="card-button"
+                        onclick="addExperience('Delhi Food Trail')">
+
+                    Add to My Yatra +
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ARTISANS ================= -->
+
+<section class="section artisan-section"
+         id="experiences">
+
+    <div class="heading">
+
+        <small>COMMUNITY TOURISM</small>
+
+        <h2>Meet Local Artisans</h2>
+
+    </div>
+
+
+    <div class="artisans">
+
+
+        <div class="artisan">
+
+            <div class="artisan-icon">
+                🏺
+            </div>
+
+            <div class="artisan-info">
+
+                <h3>
+                    Meena Pottery Studio
+                </h3>
+
+                <p>
+                    Traditional Pottery • Delhi
+                </p>
+
+                <p>
+                    ⭐ 4.9 • ₹500/person
+                </p>
+
+            </div>
+
+            <button class="book"
+                    onclick="bookArtisan('Meena Pottery Studio')">
+
+                Book
+
+            </button>
+
+        </div>
+
+
+        <div class="artisan">
+
+            <div class="artisan-icon">
+                🧵
+            </div>
+
+            <div class="artisan-info">
+
+                <h3>
+                    Heritage Handloom
+                </h3>
+
+                <p>
+                    Traditional Weaving • Jaipur
+                </p>
+
+                <p>
+                    ⭐ 4.8 • ₹700/person
+                </p>
+
+            </div>
+
+            <button class="book"
+                    onclick="bookArtisan('Heritage Handloom')">
+
+                Book
+
+            </button>
+
+        </div>
+
+
+        <div class="artisan">
+
+            <div class="artisan-icon">
+                🎨
+            </div>
+
+            <div class="artisan-info">
+
+                <h3>
+                    Folk Art Workshop
+                </h3>
+
+                <p>
+                    Indian Folk Art • Delhi
+                </p>
+
+                <p>
+                    ⭐ 4.9 • ₹450/person
+                </p>
+
+            </div>
+
+            <button class="book"
+                    onclick="bookArtisan('Folk Art Workshop')">
+
+                Book
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MY YATRA ================= -->
+
+<section class="section" id="myyatra">
+
+    <div class="heading">
+
+        <small>YOUR PERSONAL PLAN</small>
+
+        <h2>My Yatra</h2>
+
+    </div>
+
+
+    <div class="itinerary-container">
+
+
+        <div class="timeline" id="timeline">
+
+            <div class="timeline-item">
+
+                <div class="timeline-time">
+                    10:00 AM
+                </div>
+
+                <div class="timeline-icon">
+                    📍
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>
+                        India Gate
+                    </h3>
+
+                    <p>
+                        Start your journey with
+                        a heritage landmark.
+                    </p>
+
+                    <span>
+                        ⏱ 45 min • ₹0
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <div class="timeline-time">
+                    11:00 AM
+                </div>
+
+                <div class="timeline-icon">
+                    🏛️
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>
+                        Old Delhi Heritage Walk
+                    </h3>
+
+                    <p>
+                        Explore historical streets
+                        and cultural attractions.
+                    </p>
+
+                    <span>
+                        ⏱ 2 Hours • ₹350
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <div class="timeline-time">
+                    1:30 PM
+                </div>
+
+                <div class="timeline-icon">
+                    🍛
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>
+                        Local Food Experience
+                    </h3>
+
+                    <p>
+                        Try authentic local food
+                        recommended by YatraQ.
+                    </p>
+
+                    <span>
+                        ⏱ 1 Hour • ₹400
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="timeline-item">
+
+                <div class="timeline-time">
+                    3:00 PM
+                </div>
+
+                <div class="timeline-icon">
+                    🎨
+                </div>
+
+                <div class="timeline-content">
+
+                    <h3>
+                        Local Artisan Experience
+                    </h3>
+
+                    <p>
+                        Meet a local creator and
+                        experience traditional crafts.
+                    </p>
+
+                    <span>
+                        ⏱ 1.5 Hours • ₹500
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUMMARY -->
+
+        <div class="summary">
+
+            <h3>
+                Trip Summary
+            </h3>
+
+
+            <div class="summary-row">
+
+                <span>Destination</span>
+
+                <strong id="sumCity">
+                    Delhi
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Available Time</span>
+
+                <strong id="sumTime">
+                    6 Hours
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Your Budget</span>
+
+                <strong id="sumBudget">
+                    ₹2,000
+                </strong>
+
+            </div>
+
+
+            <div class="total">
+
+                <span>
+                    Estimated Cost
+                </span>
+
+                <strong id="cost">
+                    ₹1,250
+                </strong>
+
+            </div>
+
+
+            <button class="save"
+                    onclick="saveYatra()">
+
+                ❤️ Save My Yatra
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MAP ================= -->
+
+<section class="section map-section">
+
+    <div class="map-container">
+
+
+        <div class="map-text">
+
+            <div class="heading">
+
+                <small>SMART NAVIGATION</small>
+
+                <h2>
+                    Your Journey On One Map
+                </h2>
+
+            </div>
+
+            <p>
+                Discover attractions, food spots,
+                metro stations, hotels and local
+                experiences around your journey.
+            </p>
+
+            <button class="login"
+                    onclick="mapMessage()">
+
+                🗺️ Explore Map
+
+            </button>
+
+        </div>
+
+
+        <div class="map">
+
+            <div class="road road1"></div>
+
+            <div class="road road2"></div>
+
+            <div class="pin pin1">
+                🏛️
+            </div>
+
+            <div class="pin pin2">
+                🍛
+            </div>
+
+            <div class="pin pin3">
+                🚇
+            </div>
+
+            <div class="pin pin4">
+                🎨
+            </div>
+
+            <div class="map-title">
+                📍 Delhi Tourism Zone
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SAFETY ================= -->
+
+<section class="safety">
+
+    <div class="safety-box">
+
+        <div class="sos-icon">
+            🆘
+        </div>
+
+        <div>
+
+            <h2>
+                Travel Safely with YatraQ
+            </h2>
+
+            <p>
+                Emergency assistance is one tap away.
+            </p>
+
+        </div>
+
+        <button class="sos"
+                onclick="sos()">
+
+            SOS Emergency
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-logo">
+        Yatra<span style="color:#ff6b35">Q</span>
+    </div>
+
+    <p>
+        Smart tourism • Personalized experiences •
+        Stronger local communities
+    </p>
+
+    <p>
+        © 2026 YatraQ
+    </p>
+
+</footer>
+
+
+<!-- ================= LOGIN MODAL ================= -->
+
+<div class="modal" id="loginModal">
+
+    <div class="modal-box">
+
+        <button class="close"
+                onclick="closeLogin()">
+            ×
+        </button>
+
+        <h2>
+            Welcome to YatraQ 👋
+        </h2>
+
+        <p>
+            Login to save your personalized journeys.
+        </p>
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter your name"
+        >
+
+        <input
+            type="email"
+            placeholder="Enter email"
+        >
+
+        <button class="continue"
+                onclick="loginUser()">
+
+            Continue
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+/* =========================
+   TOAST MESSAGE
+========================= */
+
+function showMessage(message){
+
+    var toast =
+        document.getElementById("toast");
+
+    toast.innerHTML = message;
+
+    toast.style.display = "block";
+
+    setTimeout(function(){
+
+        toast.style.display = "none";
+
+    },2500);
+
+}
+
+
+/* =========================
+   GENERATE YATRA
+========================= */
+
+function generateYatra(){
+
+    var city =
+        document.getElementById("destination").value;
+
+    var budget =
+        document.getElementById("budget").value;
+
+    var hours =
+        document.getElementById("hours").value;
+
+    var interest =
+        document.getElementById("interest").value;
+
+
+    document.getElementById("sumCity")
+        .innerHTML = city;
+
+    document.getElementById("sumTime")
+        .innerHTML = hours + " Hours";
+
+    document.getElementById("sumBudget")
+        .innerHTML =
+        "₹" +
+        Number(budget).toLocaleString("en-IN");
+
+
+    var match = 96;
+
+    if(interest === "heritage"){
+        match = 98;
+    }
+
+    if(interest === "food"){
+        match = 97;
+    }
+
+    if(interest === "culture"){
+        match = 99;
+    }
+
+    if(interest === "shopping"){
+        match = 95;
+    }
+
+    if(interest === "adventure"){
+        match = 94;
+    }
+
+
+    document.getElementById("match")
+        .innerHTML = match + "%";
+
+
+    var estimatedCost = 1250;
+
+    if(Number(budget) <= 1000){
+        estimatedCost = 850;
+    }
+
+    if(Number(budget) >= 3000){
+        estimatedCost = 1850;
+    }
+
+    if(Number(budget) >= 5000){
+        estimatedCost = 2800;
+    }
+
+
+    document.getElementById("cost")
+        .innerHTML =
+        "₹" +
+        estimatedCost.toLocaleString("en-IN");
+
+
+    var experience =
+        "Heritage Discovery Walk";
+
+    if(interest === "food"){
+        experience =
+            "Local Food Exploration";
+    }
+
+    if(interest === "culture"){
+        experience =
+            "Indian Culture Experience";
+    }
+
+    if(interest === "shopping"){
+        experience =
+            "Local Market & Crafts";
+    }
+
+    if(interest === "adventure"){
+        experience =
+            "Urban Adventure Experience";
+    }
+
+
+    document.getElementById("timeline")
+        .innerHTML = `
+
+        <div class="timeline-item">
+
+            <div class="timeline-time">
+                10:00 AM
+            </div>
+
+            <div class="timeline-icon">
+                📍
+            </div>
+
+            <div class="timeline-content">
+
+                <h3>
+                    ${city} Starting Point
+                </h3>
+
+                <p>
+                    Your personalized journey
+                    starts here.
+                </p>
+
+                <span>
+                    ⏱ 45 min • ₹0
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-time">
+                11:00 AM
+            </div>
+
+            <div class="timeline-icon">
+                ✨
+            </div>
+
+            <div class="timeline-content">
+
+                <h3>
+                    ${experience}
+                </h3>
+
+                <p>
+                    YatraQ selected this experience
+                    according to your preferences.
+                </p>
+
+                <span>
+                    ⏱ 2 Hours • ₹350
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-time">
+                1:30 PM
+            </div>
+
+            <div class="timeline-icon">
+                🍛
+            </div>
+
+            <div class="timeline-content">
+
+                <h3>
+                    Authentic Local Food
+                </h3>
+
+                <p>
+                    Highly rated food experience
+                    near your route.
+                </p>
+
+                <span>
+                    ⏱ 1 Hour • ₹400
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <div class="timeline-time">
+                3:00 PM
+            </div>
+
+            <div class="timeline-icon">
+                🎨
+            </div>
+
+            <div class="timeline-content">
+
+                <h3>
+                    Local Artisan Experience
+                </h3>
+
+                <p>
+                    Meet local creators and
+                    experience traditional crafts.
+                </p>
+
+                <span>
+                    ⏱ 1.5 Hours • ₹500
+                </span>
+
+            </div>
+
+        </div>
+    `;
+
+
+    showMessage(
+        "✨ Your personalized Yatra is ready!"
+    );
+
+
+    document.getElementById("myyatra")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+
+}
+
+
+/* =========================
+   CITY SELECTION
+========================= */
+
+function chooseCity(city){
+
+    document.getElementById("destination")
+        .value = city;
+
+    showMessage(
+        "📍 " + city + " selected!"
+    );
+
+    document.getElementById("home")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+
+}
+
+
+/* =========================
+   ADD EXPERIENCE
+========================= */
+
+function addExperience(name){
+
+    showMessage(
+        "❤️ " + name +
+        " added to My Yatra!"
+    );
+
+}
+
+
+/* =========================
+   ARTISAN BOOKING
+========================= */
+
+function bookArtisan(name){
+
+    showMessage(
+        "🎨 " + name +
+        " selected for booking!"
+    );
+
+}
+
+
+/* =========================
+   SAVE YATRA
+========================= */
+
+function saveYatra(){
+
+    localStorage.setItem(
+        "YatraQ",
+        "saved"
+    );
+
+    showMessage(
+        "❤️ Your Yatra has been saved!"
+    );
+
+}
+
+
+/* =========================
+   MAP
+========================= */
+
+function mapMessage(){
+
+    showMessage(
+        "🗺️ Tourism map opened!"
+    );
+
+}
+
+
+/* =========================
+   SOS
+========================= */
+
+function sos(){
+
+    var answer =
+        confirm(
+            "Activate emergency SOS?"
+        );
+
+    if(answer){
+
+        showMessage(
+            "🚨 SOS activated! Emergency assistance requested."
+        );
+
+    }
+
+}
+
+
+/* =========================
+   LOGIN
+========================= */
+
+function openLogin(){
+
+    document.getElementById("loginModal")
+        .style.display = "flex";
+
+}
+
+
+function closeLogin(){
+
+    document.getElementById("loginModal")
+        .style.display = "none";
+
+}
+
+
+function loginUser(){
+
+    var name =
+        document.getElementById("name").value;
+
+    if(name.trim() === ""){
+
+        showMessage(
+            "Please enter your name."
+        );
+
+        return;
+    }
+
+    closeLogin();
+
+    showMessage(
+        "👋 Welcome to YatraQ, " +
+        name + "!"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
